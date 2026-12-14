@@ -1,0 +1,28 @@
+# Steepside
+
+> Steepside is a calm sort puzzle for iPhone and iPad on a misty tea estate, coming soon to the App Store. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea. No ads, no timers, no lives, no virtual currency, no account and no tracking. Progress stays on the device. English only.
+
+## How it plays
+
+- Lift a cake: pick one of the stacks waiting in the three bamboo baskets.
+- Set it on a terrace: matching tea slides down to it from the terraces above or beside it. Terraces stand at four heights, and tea slides down or level, never up.
+- Tie a tong: seven cakes of one tea tie into a tong and fill the order slip. Pack every order to clear the terrace.
+- If the hill fills up first, try that terrace again. There are no lives and no timers.
+- Three tools on the rail: Lift (lift a pile), Re-pick (re-pick your baskets) and Spade (dig a cake out).
+- 60 terraces in three chapters. The first five terraces teach the slope one idea at a time.
+
+## What is free
+
+- All 60 terraces are free to play.
+- Two optional in-app purchases add tools: the Porter's Kit ($1.99, four of each tool, can be bought again) and the Tea Shed ($4.99, a one-time unlock that delivers one of each tool every day).
+- Restore purchases is in Settings.
+
+## Pages
+
+- [Home](https://nguyenvanlamm.github.io/steepside-site/index.html.md): what the game is, how it plays and FAQ
+- [Support](https://nguyenvanlamm.github.io/steepside-site/support.html.md): contact, how to play, purchases and restoring, progress
+- [Privacy Policy](https://nguyenvanlamm.github.io/steepside-site/privacy.html.md): what the game stores on the device and what it never collects
+
+## Optional
+
+- [Website](https://nguyenvanlamm.github.io/steepside-site/): the HTML landing page
