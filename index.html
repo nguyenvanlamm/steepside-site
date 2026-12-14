@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steepside: a tea-estate puzzle for iPhone and iPad</title>
+<meta name="description" content="Steepside is a calm sort puzzle on a misty tea estate. Tea slides downhill to a matching pile; plan where it lands. 60 terraces, no ads, no timers. Coming soon to the App Store.">
+<link rel="canonical" href="https://nguyenvanlamm.github.io/steepside-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steepside: tea slides downhill. Plan where it lands.">
+<meta property="og:description" content="A calm sort puzzle on a misty tea estate. 60 terraces, no ads, no timers. Coming soon to the App Store.">
+<meta property="og:url" content="https://nguyenvanlamm.github.io/steepside-site/">
+<meta property="og:image" content="https://nguyenvanlamm.github.io/steepside-site/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EDE4CC">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Steepside","description":"A calm sort puzzle on a misty tea estate: tea slides downhill to a matching pile, never uphill. 60 terraces in three chapters.","genre":"Puzzle","gamePlatform":["iPhone","iPad"],"operatingSystem":"iOS","applicationCategory":"Game","url":"https://nguyenvanlamm.github.io/steepside-site/","image":"https://nguyenvanlamm.github.io/steepside-site/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en"}
+</script>
+<style>
+  :root { --sumi: #1F1E1B; --paper: #EDE4CC; --slip: #F6F0DE; --seal: #C23B22; --leaf: #2F5A3A; --stone: #5F4E3C; --mist: #CBD0B4; --line: #CDBF9F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--sumi); font: 500 17px/1.65 "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif; }
+  h1, h2, h3 { font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; line-height: 1.15; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: var(--seal); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; gap: 12px; }
+  .mark { width: 40px; height: 40px; border: 2px solid var(--sumi); border-radius: 9px; }
+  .brand { font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; font-size: 24px; text-decoration: none; color: var(--sumi); }
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 32px 24px 72px; }
+  .eyebrow { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; color: var(--stone); margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); }
+  .hero p.sub { font-size: 19px; margin: 20px 0 28px; max-width: 30em; }
+  .soon { display: inline-flex; align-items: center; gap: 12px; background: var(--sumi); color: var(--slip); padding: 14px 22px; border-radius: 10px; font-weight: 700; }
+  .soon .seal { background: var(--seal); color: var(--slip); font-size: 12px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px; }
+  .phones { display: flex; gap: 18px; justify-content: center; }
+  .phones picture { width: 46%; max-width: 230px; }
+  .phones img { display: block; width: 100%; height: auto; border: 2px solid var(--sumi); border-radius: 22px; background: var(--slip); }
+  .phones picture:last-child { margin-top: 48px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .pas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .pas h2 { font-size: clamp(28px, 4vw, 38px); }
+  .pas p + p { margin-top: 14px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px; }
+  .card { background: var(--slip); border: 2px solid var(--sumi); border-radius: 14px; padding: 24px; }
+  .card h3 { font-size: 22px; margin-bottom: 10px; }
+  h2.section { font-size: clamp(28px, 4vw, 38px); }
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  ol.steps li { counter-increment: s; }
+  ol.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--seal); color: var(--slip); font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; font-size: 20px; margin-bottom: 12px; }
+  ol.steps strong { display: block; font-size: 18px; margin-bottom: 4px; }
+  dl.faq { margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
+  dl.faq dt { font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; font-size: 20px; margin-bottom: 6px; }
+  dl.faq dd { margin: 0; }
+  .final { text-align: center; }
+  .final h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 14px; }
+  .final p { margin-bottom: 26px; }
+  footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--stone); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+  footer nav { display: flex; gap: 20px; }
+  @media (max-width: 760px) {
+    .hero, .pas, dl.faq { grid-template-columns: 1fr; }
+    .features, ol.steps { grid-template-columns: 1fr; }
+    .hero { padding-top: 8px; gap: 36px; }
+    .phones picture { width: 44%; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><img class="mark" src="apple-touch-icon.png" alt="" width="40" height="40"><a class="brand" href="./">Steepside</a></div></header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">A tea-estate puzzle for iPhone and iPad</p>
+      <h1>Tea slides downhill. Plan where it lands.</h1>
+      <p class="sub">Steepside is a calm sort puzzle on a misty tea estate. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea.</p>
+      <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+    </div>
+    <div class="phones">
+      <picture><source srcset="home.webp" type="image/webp"><img src="home.jpg" width="390" height="844" alt="Steepside home screen: the terraced hill and the Climb to Terrace 7 button"></picture>
+      <picture><source srcset="game.webp" type="image/webp"><img src="game.jpg" width="390" height="844" alt="A Steepside terrace: tea cake piles on hexagonal terraces, three baskets and the tool rail"></picture>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap pas">
+      <h2>A puzzle should give you room to think.</h2>
+      <div>
+        <p>Too many puzzle games count down while you plan, take a life when a board goes wrong, and stop you between levels to sell you something.</p>
+        <p>Steepside has none of that. No timers, no lives, no ads, no coins. Each terrace waits until you have worked out where the tea will go, and if a hill fills up, you simply try that terrace again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section">What makes the slope different</h2>
+      <div class="features">
+        <div class="card"><h3>Height is the rule</h3><p>Terraces stand at four heights. Tea slides down or level, never up, so where you set a cake decides which pile it can join.</p></div>
+        <div class="card"><h3>Sixty terraces</h3><p>Three chapters climb the estate. The first five terraces teach the slope one idea at a time.</p></div>
+        <div class="card"><h3>Three tools on the rail</h3><p>Lift a pile, re-pick your baskets, or dig a cake out with the Spade when a hill gets tight.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 class="section">How it plays</h2>
+      <ol class="steps">
+        <li><strong>Lift a cake</strong>Pick one of the stacks waiting in the three bamboo baskets.</li>
+        <li><strong>Set it on a terrace</strong>Matching tea slides down to it from the terraces above or beside it.</li>
+        <li><strong>Tie a tong</strong>Seven cakes of one tea tie into a tong and fill the order slip.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section">Questions</h2>
+      <dl class="faq">
+        <div><dt>Is it free?</dt><dd>Yes. All 60 terraces are free to play. Two optional purchases add tools: the Porter's Kit ($1.99, four of each tool) and the Tea Shed ($4.99, one of each tool delivered every day).</dd></div>
+        <div><dt>Are there ads?</dt><dd>No. There are no ads, no timers, no lives and no virtual currency.</dd></div>
+        <div><dt>What data does it collect?</dt><dd>None. There is no account and no tracking; your progress stays on your device. See the <a href="privacy.html">privacy policy</a>.</dd></div>
+        <div><dt>Which devices?</dt><dd>iPhone and iPad, in English.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>The estate opens soon.</h2>
+      <p>Steepside is coming to the App Store for iPhone and iPad.</p>
+      <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Steepside</span><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></footer>
+</body>
+</html>
