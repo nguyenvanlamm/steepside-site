@@ -1,6 +1,6 @@
 # Steepside Support
 
-A tea-estate puzzle for iPhone and iPad.
+A tea-estate puzzle for iPhone.
 
 ## Contact
 

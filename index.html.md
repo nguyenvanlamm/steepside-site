@@ -1,6 +1,6 @@
 # Steepside
 
-A tea-estate puzzle for iPhone and iPad. Coming soon to the App Store.
+A tea-estate puzzle for iPhone. Coming soon to the App Store.
 
 ## Tea slides downhill. Plan where it lands.
 
@@ -42,7 +42,7 @@ None. There is no account and no tracking; your progress stays on your device. S
 
 ### Which devices?
 
-iPhone and iPad, in English.
+iPhone, in English (it also runs on iPad in iPhone mode).
 
 ## Links
 

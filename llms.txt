@@ -1,6 +1,6 @@
 # Steepside
 
-> Steepside is a calm sort puzzle for iPhone and iPad on a misty tea estate, coming soon to the App Store. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea. No ads, no timers, no lives, no virtual currency, no account and no tracking. Progress stays on the device. English only.
+> Steepside is a calm sort puzzle for iPhone on a misty tea estate, coming soon to the App Store. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea. No ads, no timers, no lives, no virtual currency, no account and no tracking. Progress stays on the device. English only.
 
 ## How it plays
 
