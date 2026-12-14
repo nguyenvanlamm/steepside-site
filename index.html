@@ -25,30 +25,49 @@
 <meta name="theme-color" content="#EDE4CC">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/zen-old-mincho-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/zen-kaku-gothic-new-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://nguyenvanlamm.github.io/steepside-site/#website","url":"https://nguyenvanlamm.github.io/steepside-site/","name":"Steepside","inLanguage":"en"},{"@type":"VideoGame","@id":"https://nguyenvanlamm.github.io/steepside-site/#game","name":"Steepside","description":"A calm sort puzzle on a misty tea estate: tea slides downhill to a matching pile, never uphill. 60 terraces in three chapters.","genre":"Puzzle","gamePlatform":["iPhone","iPad"],"operatingSystem":"iOS","applicationCategory":"Game","url":"https://nguyenvanlamm.github.io/steepside-site/","image":"https://nguyenvanlamm.github.io/steepside-site/og-image.png","screenshot":["https://nguyenvanlamm.github.io/steepside-site/home.jpg","https://nguyenvanlamm.github.io/steepside-site/game.jpg"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en"},{"@type":"FAQPage","@id":"https://nguyenvanlamm.github.io/steepside-site/#faq","url":"https://nguyenvanlamm.github.io/steepside-site/","mainEntity":[{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All 60 terraces are free to play. Two optional purchases add tools: the Porter's Kit ($1.99, four of each tool) and the Tea Shed ($4.99, one of each tool delivered every day)."}},{"@type":"Question","name":"Are there ads?","acceptedAnswer":{"@type":"Answer","text":"No. There are no ads, no timers, no lives and no virtual currency."}},{"@type":"Question","name":"What data does it collect?","acceptedAnswer":{"@type":"Answer","text":"None. There is no account and no tracking; your progress stays on your device."}},{"@type":"Question","name":"Which devices?","acceptedAnswer":{"@type":"Answer","text":"iPhone and iPad, in English."}}]}]}
 </script>
 <style>
-  :root { --sumi: #1F1E1B; --paper: #EDE4CC; --slip: #F6F0DE; --seal: #C23B22; --leaf: #2F5A3A; --stone: #5F4E3C; --mist: #CBD0B4; --line: #CDBF9F; }
+  /* Self-hosted Latin subsets (SIL OFL, see fonts/): no third-party font requests. */
+  @font-face { font-family: "Zen Old Mincho"; font-style: normal; font-weight: 900; font-display: swap; src: url(fonts/zen-old-mincho-900-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/zen-kaku-gothic-new-500-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/zen-kaku-gothic-new-700-latin.woff2) format("woff2"); }
+  :root { --sumi: #1F1E1B; --paper: #EDE4CC; --slip: #F6F0DE; --seal: #C23B22; --leaf: #2F5A3A; --stone: #5F4E3C; --mist: #CBD0B4; --line: #CDBF9F; --seal-ink: #A8321C; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--sumi); font: 500 17px/1.65 "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif; }
   h1, h2, h3 { font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; line-height: 1.15; margin: 0; text-wrap: balance; }
   p { margin: 0; text-wrap: pretty; }
-  a { color: var(--seal); }
+  a { color: var(--seal-ink); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--seal); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--sumi); color: var(--slip); padding: 10px 14px; border-radius: 8px; z-index: 10; }
+  .skip:focus { top: 12px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   header { padding: 22px 0; }
-  header .wrap { display: flex; align-items: center; gap: 12px; }
+  header .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header nav { margin-left: auto; display: flex; gap: 6px 20px; flex-wrap: wrap; }
+  header nav a { color: var(--sumi); font-weight: 700; font-size: 15px; text-decoration: none; padding: 10px 0; border-bottom: 2px solid transparent; }
+  header nav a:hover { border-bottom-color: var(--seal); }
   .mark { width: 40px; height: 40px; border: 2px solid var(--sumi); border-radius: 9px; }
   .brand { font-family: "Zen Old Mincho", Georgia, serif; font-weight: 900; font-size: 24px; text-decoration: none; color: var(--sumi); }
   .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 32px 24px 72px; }
   .eyebrow { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px; color: var(--stone); margin-bottom: 14px; }
   .hero h1 { font-size: clamp(40px, 6vw, 64px); }
   .hero p.sub { font-size: 19px; margin: 20px 0 28px; max-width: 30em; }
-  .soon { display: inline-flex; align-items: center; gap: 12px; background: var(--sumi); color: var(--slip); padding: 14px 22px; border-radius: 10px; font-weight: 700; }
-  .soon .seal { background: var(--seal); color: var(--slip); font-size: 12px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px; }
+  /* Plain facts, not chips: nothing here should look tappable. */
+  .facts { list-style: none; padding: 0; margin: -8px 0 26px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 700; font-size: 16px; }
+  .facts li { display: inline-flex; align-items: center; gap: 8px; }
+  .facts li::before { content: ""; width: 8px; height: 8px; background: var(--seal); transform: rotate(45deg); }
+  .soon { display: inline-flex; align-items: center; gap: 12px; border: 2px dashed var(--sumi); color: var(--sumi); padding: 12px 20px; border-radius: 10px; font-weight: 700; }
+  .soon .seal { background: var(--seal); color: var(--slip); font-size: 12px; letter-spacing: 0.1em; padding: 3px 8px; border-radius: 3px; transform: rotate(-4deg); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .final .actions { justify-content: center; }
+  .share { display: inline-flex; align-items: center; gap: 10px; background: var(--sumi); color: var(--slip); border: 2px solid var(--sumi); padding: 14px 22px; border-radius: 10px; font: 700 17px/1.2 "Zen Kaku Gothic New", system-ui, -apple-system, sans-serif; cursor: pointer; }
+  .share:hover { background: #34322d; }
+  .share svg { width: 18px; height: 18px; }
+  .share-note { flex-basis: 100%; min-height: 1.4em; font-size: 15px; color: var(--stone); }
   .phones { display: flex; gap: 18px; justify-content: center; }
   .phones picture { width: 46%; max-width: 230px; }
   .phones img { display: block; width: 100%; height: auto; border: 2px solid var(--sumi); border-radius: 22px; background: var(--slip); }
@@ -72,8 +91,9 @@
   .final h2 { font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 14px; }
   .final p { margin-bottom: 26px; }
   footer { padding: 32px 0 48px; border-top: 1px solid var(--line); font-size: 15px; color: var(--stone); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
-  footer nav { display: flex; gap: 20px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; }
+  footer nav { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+  footer nav a { display: inline-block; padding: 10px 0; }
   @media (max-width: 760px) {
     .hero, .pas, dl.faq { grid-template-columns: 1fr; }
     .features, ol.steps { grid-template-columns: 1fr; }
@@ -83,17 +103,21 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><img class="mark" src="apple-touch-icon.png" alt="" width="40" height="40"><a class="brand" href="./">Steepside</a></div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><img class="mark" src="mark.webp" alt="" width="40" height="40"><a class="brand" href="./">Steepside</a><nav aria-label="On this page"><a href="#how">How it plays</a><a href="#faq">Is it free?</a></nav></div></header>
+<main id="main">
   <div class="wrap hero">
     <div>
       <p class="eyebrow">A tea-estate puzzle for iPhone and iPad</p>
       <h1>Tea slides downhill. Plan where it lands.</h1>
       <p class="sub">Steepside is a calm sort puzzle on a misty tea estate. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea.</p>
-      <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+      <ul class="facts"><li>60 terraces, all free</li><li>No ads</li><li>No timers</li><li>No lives</li></ul>
+      <div class="actions">
+        <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+      </div>
     </div>
     <div class="phones">
-      <picture><source srcset="home.webp" type="image/webp"><img src="home.jpg" width="390" height="844" alt="Steepside home screen: the terraced hill and the Climb to Terrace 7 button"></picture>
+      <picture><source srcset="home.webp" type="image/webp"><img fetchpriority="high" src="home.jpg" width="390" height="844" alt="Steepside home screen: the terraced hill and the Climb to Terrace 7 button"></picture>
       <picture><source srcset="game.webp" type="image/webp"><img src="game.jpg" width="390" height="844" alt="A Steepside terrace: tea cake piles on hexagonal terraces, three baskets and the tool rail"></picture>
     </div>
   </div>
@@ -130,7 +154,7 @@
     </div>
   </section>
 
-  <section>
+  <section id="faq">
     <div class="wrap">
       <h2 class="section">Questions</h2>
       <dl class="faq">
@@ -145,11 +169,32 @@
   <section class="final">
     <div class="wrap">
       <h2>The estate opens soon.</h2>
-      <p>Steepside is coming to the App Store for iPhone and iPad.</p>
-      <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+      <p>Steepside is coming to the App Store for iPhone and iPad. Know someone who would like a calm puzzle?</p>
+      <div class="actions">
+        <span class="soon"><span class="seal">SOON</span> Coming soon to the App Store</span>
+        <button type="button" class="share" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share Steepside</button>
+        <p class="share-note" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Steepside</span><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span>© 2026 Steepside</span><nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></div></footer>
+<script>
+  // Share: native share sheet where available, else copy the link. Nothing is sent anywhere else.
+  (function () {
+    var url = "https://nguyenvanlamm.github.io/steepside-site/";
+    var data = { title: "Steepside", text: "Steepside: a calm tea-estate puzzle for iPhone and iPad. Tea slides downhill; plan where it lands.", url: url };
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      var note = btn.parentNode.querySelector(".share-note");
+      btn.addEventListener("click", function () {
+        if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function () { note.textContent = "Link copied: " + url; },
+            function () { note.textContent = "Copy this link: " + url; });
+        } else { note.textContent = "Copy this link: " + url; }
+      });
+    });
+  })();
+</script>
 </body>
 </html>

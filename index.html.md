@@ -6,6 +6,8 @@ A tea-estate puzzle for iPhone and iPad. Coming soon to the App Store.
 
 Steepside is a calm sort puzzle on a misty tea estate. Set paper-wrapped tea cakes on stepped terraces and let the slope do the sorting: a cake only ever slides down or level, to a pile of the same tea.
 
+60 terraces, all free. No ads, no timers, no lives.
+
 ## A puzzle should give you room to think
 
 Too many puzzle games count down while you plan, take a life when a board goes wrong, and stop you between levels to sell you something.
